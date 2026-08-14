@@ -148,10 +148,10 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"ury_printer.tasks.all"
-# 	],
+scheduler_events = {
+	"all": [
+		"ury_printer.tasks.printer_health.check_printers"
+	],
 # 	"daily": [
 # 		"ury_printer.tasks.daily"
 # 	],
@@ -164,7 +164,7 @@ app_license = "mit"
 # 	"monthly": [
 # 		"ury_printer.tasks.monthly"
 # 	],
-# }
+}
 
 # Testing
 # -------
