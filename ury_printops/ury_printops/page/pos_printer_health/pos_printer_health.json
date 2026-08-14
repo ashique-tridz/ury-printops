@@ -6,7 +6,7 @@
  "idx": 0,
  "modified": "2026-08-13 13:00:00.000000",
  "modified_by": "Administrator",
- "module": "URY Printer",
+ "module": "URY PrintOps",
  "name": "pos-printer-health",
  "owner": "Administrator",
  "page_name": "POS Printer Health",

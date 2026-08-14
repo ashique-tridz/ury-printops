@@ -1,5 +1,5 @@
-app_name = "ury_printer"
-app_title = "URY Printer"
+app_name = "ury_printops"
+app_title = "URY PrintOps"
 app_publisher = "Tridz"
 app_description = "Print and Health Service for URY"
 app_email = "ashi@tridz.com"
@@ -13,11 +13,11 @@ app_license = "mit"
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
 # 	{
-# 		"name": "ury_printer",
-# 		"logo": "/assets/ury_printer/logo.png",
-# 		"title": "URY Printer",
-# 		"route": "/ury_printer",
-# 		"has_permission": "ury_printer.api.permission.has_app_permission"
+# 		"name": "ury_printops",
+# 		"logo": "/assets/ury_printops/logo.png",
+# 		"title": "URY PrintOps",
+# 		"route": "/ury_printops",
+# 		"has_permission": "ury_printops.api.permission.has_app_permission"
 # 	}
 # ]
 
@@ -25,15 +25,15 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/ury_printer/css/ury_printer.css"
-# app_include_js = "/assets/ury_printer/js/ury_printer.js"
+# app_include_css = "/assets/ury_printops/css/ury_printops.css"
+# app_include_js = "/assets/ury_printops/js/ury_printops.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/ury_printer/css/ury_printer.css"
-# web_include_js = "/assets/ury_printer/js/ury_printer.js"
+# web_include_css = "/assets/ury_printops/css/ury_printops.css"
+# web_include_js = "/assets/ury_printops/js/ury_printops.js"
 
 # include custom scss in every website theme (without file extension ".scss")
-# website_theme_scss = "ury_printer/public/scss/website"
+# website_theme_scss = "ury_printops/public/scss/website"
 
 # include js, css files in header of web form
 # webform_include_js = {"doctype": "public/js/doctype.js"}
@@ -51,7 +51,7 @@ app_license = "mit"
 # Svg Icons
 # ------------------
 # include app icons in desk
-# app_include_icons = "ury_printer/public/icons.svg"
+# app_include_icons = "ury_printops/public/icons.svg"
 
 # Home Pages
 # ----------
@@ -75,43 +75,43 @@ app_license = "mit"
 
 # add methods and filters to jinja environment
 # jinja = {
-# 	"methods": "ury_printer.utils.jinja_methods",
-# 	"filters": "ury_printer.utils.jinja_filters"
+# 	"methods": "ury_printops.utils.jinja_methods",
+# 	"filters": "ury_printops.utils.jinja_filters"
 # }
 
 # Installation
 # ------------
 
-# before_install = "ury_printer.install.before_install"
-# after_install = "ury_printer.install.after_install"
+# before_install = "ury_printops.install.before_install"
+# after_install = "ury_printops.install.after_install"
 
 # Uninstallation
 # ------------
 
-# before_uninstall = "ury_printer.uninstall.before_uninstall"
-# after_uninstall = "ury_printer.uninstall.after_uninstall"
+# before_uninstall = "ury_printops.uninstall.before_uninstall"
+# after_uninstall = "ury_printops.uninstall.after_uninstall"
 
 # Integration Setup
 # ------------------
 # To set up dependencies/integrations with other apps
 # Name of the app being installed is passed as an argument
 
-# before_app_install = "ury_printer.utils.before_app_install"
-# after_app_install = "ury_printer.utils.after_app_install"
+# before_app_install = "ury_printops.utils.before_app_install"
+# after_app_install = "ury_printops.utils.after_app_install"
 
 # Integration Cleanup
 # -------------------
 # To clean up dependencies/integrations with other apps
 # Name of the app being uninstalled is passed as an argument
 
-# before_app_uninstall = "ury_printer.utils.before_app_uninstall"
-# after_app_uninstall = "ury_printer.utils.after_app_uninstall"
+# before_app_uninstall = "ury_printops.utils.before_app_uninstall"
+# after_app_uninstall = "ury_printops.utils.after_app_uninstall"
 
 # Desk Notifications
 # ------------------
 # See frappe.core.notifications.get_notification_config
 
-# notification_config = "ury_printer.notifications.get_notification_config"
+# notification_config = "ury_printops.notifications.get_notification_config"
 
 # Permissions
 # -----------
@@ -150,39 +150,39 @@ app_license = "mit"
 
 scheduler_events = {
 	"all": [
-		"ury_printer.tasks.printer_health.check_printers"
+		"ury_printops.tasks.printer_health.check_printers"
 	],
 # 	"daily": [
-# 		"ury_printer.tasks.daily"
+# 		"ury_printops.tasks.daily"
 # 	],
 # 	"hourly": [
-# 		"ury_printer.tasks.hourly"
+# 		"ury_printops.tasks.hourly"
 # 	],
 # 	"weekly": [
-# 		"ury_printer.tasks.weekly"
+# 		"ury_printops.tasks.weekly"
 # 	],
 # 	"monthly": [
-# 		"ury_printer.tasks.monthly"
+# 		"ury_printops.tasks.monthly"
 # 	],
 }
 
 # Testing
 # -------
 
-# before_tests = "ury_printer.install.before_tests"
+# before_tests = "ury_printops.install.before_tests"
 
 # Overriding Methods
 # ------------------------------
 #
 # override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "ury_printer.event.get_events"
+# 	"frappe.desk.doctype.event.event.get_events": "ury_printops.event.get_events"
 # }
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
 # along with any modifications made in other Frappe apps
 # override_doctype_dashboards = {
-# 	"Task": "ury_printer.task.get_dashboard_data"
+# 	"Task": "ury_printops.task.get_dashboard_data"
 # }
 
 # exempt linked doctypes from being automatically cancelled
@@ -196,13 +196,13 @@ scheduler_events = {
 
 # Request Events
 # ----------------
-# before_request = ["ury_printer.utils.before_request"]
-# after_request = ["ury_printer.utils.after_request"]
+# before_request = ["ury_printops.utils.before_request"]
+# after_request = ["ury_printops.utils.after_request"]
 
 # Job Events
 # ----------
-# before_job = ["ury_printer.utils.before_job"]
-# after_job = ["ury_printer.utils.after_job"]
+# before_job = ["ury_printops.utils.before_job"]
+# after_job = ["ury_printops.utils.after_job"]
 
 # User Data Protection
 # --------------------
@@ -232,7 +232,7 @@ scheduler_events = {
 # --------------------------------
 
 # auth_hooks = [
-# 	"ury_printer.auth.validate"
+# 	"ury_printops.auth.validate"
 # ]
 
 # Automatically update python controller files with type annotations for this app.

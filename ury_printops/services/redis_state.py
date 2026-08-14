@@ -13,9 +13,9 @@ from typing import Any
 
 import frappe
 
-PREFIX_HEALTH = "ury_printer:health"
-PREFIX_HEALTH_HISTORY = "ury_printer:health_history"
-PREFIX_HEALTH_META = "ury_printer:health:meta"
+PREFIX_HEALTH = "ury_printops:health"
+PREFIX_HEALTH_HISTORY = "ury_printops:health_history"
+PREFIX_HEALTH_META = "ury_printops:health:meta"
 
 # Health state is useful for a few days of diagnostics, then it can expire.
 HEALTH_TTL_SECONDS = 7 * 24 * 60 * 60  # 7 days

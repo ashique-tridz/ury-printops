@@ -1,6 +1,6 @@
 """Virtual DocType controller for transient printer health snapshots.
 
-Data is backed by ``ury_printer.services.redis_state``. The logical primary key
+Data is backed by ``ury_printops.services.redis_state``. The logical primary key
 (``name``) is derived as ``{cups_server}-{printer}`` so Frappe's form/list views
 work without a MariaDB auto-increment column.
 """
@@ -13,7 +13,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
-from ury_printer.services.redis_state import (
+from ury_printops.services.redis_state import (
     delete_health_state,
     get_all_health_states,
     save_health_state,

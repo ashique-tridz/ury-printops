@@ -6,7 +6,7 @@ import uuid
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from ury_printer.services.redis_state import (
+from ury_printops.services.redis_state import (
     PREFIX_HEALTH_META,
     add_health_history,
     delete_health_state,
@@ -112,7 +112,7 @@ class TestHealthState(FrappeTestCase):
 
     def test_get_health_history_corrupted_entry_skipped(self) -> None:
         cache = frappe.cache()
-        key = f"ury_printer:health_history:{self.printer_key}"
+        key = f"ury_printops:health_history:{self.printer_key}"
         cache.lpush(key, b"not-pickled-bytes")
         cache.expire(cache.make_key(key), 60)
 
@@ -120,7 +120,7 @@ class TestHealthState(FrappeTestCase):
             history = get_health_history(self.printer_key)
             self.assertEqual(history, [])
         finally:
-            cache.delete_keys(f"ury_printer:health_history:{self.printer_key}")
+            cache.delete_keys(f"ury_printops:health_history:{self.printer_key}")
 
     def test_get_health_history_missing(self) -> None:
         self.assertEqual(get_health_history(f"NO-SUCH-{self.run_id}"), [])
@@ -128,12 +128,12 @@ class TestHealthState(FrappeTestCase):
     def test_get_all_health_states_skips_meta(self) -> None:
         """The scheduler metadata key must not be treated as a printer state."""
         cache = frappe.cache()
-        meta_key = cache.make_key("ury_printer:health:meta")
+        meta_key = cache.make_key("ury_printops:health:meta")
         cache.set_value(meta_key, {"last_run_at": "2026-08-13T10:00:00"}, expires_in_sec=60)
 
         try:
             states = get_all_health_states()
-            self.assertNotIn("ury_printer:health:meta", states)
+            self.assertNotIn("ury_printops:health:meta", states)
         finally:
             cache.delete_value(meta_key)
 
@@ -141,8 +141,8 @@ class TestHealthState(FrappeTestCase):
         """Clean up the transient keys created by this test run."""
         cache = frappe.cache()
         patterns = [
-            f"ury_printer:health:{self.printer_key}",
-            f"ury_printer:health_history:{self.printer_key}",
+            f"ury_printops:health:{self.printer_key}",
+            f"ury_printops:health_history:{self.printer_key}",
         ]
         for pattern in patterns:
             try:

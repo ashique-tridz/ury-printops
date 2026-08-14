@@ -1,5 +1,5 @@
 [project]
-name = "ury_printer"
+name = "ury_printops"
 authors = [
     { name = "Tridz", email = "ashi@tridz.com"}
 ]

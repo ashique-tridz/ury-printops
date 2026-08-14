@@ -10,8 +10,8 @@ from typing import Any
 
 import frappe
 
-from ury_printer.services.redis_state import get_all_health_states
-from ury_printer.tasks.printer_health import LAST_HEALTH_CHECK_TIME
+from ury_printops.services.redis_state import get_all_health_states
+from ury_printops.tasks.printer_health import LAST_HEALTH_CHECK_TIME
 
 
 @frappe.whitelist()
@@ -19,7 +19,7 @@ def get_all_printer_health() -> list[dict[str, Any]]:
     """Return the current health snapshot for every tracked printer.
 
     Each item contains the printer key plus the raw health payload stored by
-    :func:`ury_printer.tasks.printer_health.check_printers`.
+    :func:`ury_printops.tasks.printer_health.check_printers`.
     """
     states = get_all_health_states()
 
@@ -27,11 +27,11 @@ def get_all_printer_health() -> list[dict[str, Any]]:
         # Redis is empty — run an on-demand health check now.
         # Delete the interval-guard key so check_printers() is not skipped.
         try:
-            from ury_printer.tasks.printer_health import check_printers
+            from ury_printops.tasks.printer_health import check_printers
             frappe.cache().delete_value(LAST_HEALTH_CHECK_TIME)
             check_printers()
         except Exception:
-            frappe.logger("ury_printer").exception("On-demand check_printers failed")
+            frappe.logger("ury_printops").exception("On-demand check_printers failed")
 
         states = get_all_health_states()
 

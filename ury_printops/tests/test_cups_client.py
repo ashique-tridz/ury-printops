@@ -1,6 +1,6 @@
 import unittest
 
-from ury_printer.cups.client import CUPSClient
+from ury_printops.cups.client import CUPSClient
 
 
 class TestCUPSClient(unittest.TestCase):

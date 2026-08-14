@@ -15,9 +15,9 @@ from urllib.parse import urlparse
 
 import frappe
 
-from ury_printer.cups.client import CUPSClient
-from ury_printer.services.realtime import publish_printer_health
-from ury_printer.services.redis_state import (
+from ury_printops.cups.client import CUPSClient
+from ury_printops.services.realtime import publish_printer_health
+from ury_printops.services.redis_state import (
     add_health_history,
     get_health_meta,
     save_health_state,
@@ -25,7 +25,7 @@ from ury_printer.services.redis_state import (
 )
 
 # Internal cache key used to enforce the configurable health-check interval.
-LAST_HEALTH_CHECK_TIME = "ury_printer:last_health_check_time"
+LAST_HEALTH_CHECK_TIME = "ury_printops:last_health_check_time"
 
 
 def _get_settings() -> dict[str, Any]:
@@ -41,7 +41,7 @@ def _get_settings() -> dict[str, Any]:
             "health_history_length": int(doc.get("health_history_length") or 100),
         }
     except Exception as exc:
-        logger = frappe.logger("ury_printer")
+        logger = frappe.logger("ury_printops")
         logger.warning(
             "Failed to load POS Printer Settings; using defaults. Error: %s", exc
         )
@@ -175,7 +175,7 @@ def check_printers() -> None:
     and its state/history is stored in Redis via ``save_health_state`` and
     ``add_health_history``.
     """
-    logger = frappe.logger("ury_printer")
+    logger = frappe.logger("ury_printops")
 
     settings = _get_settings()
     if not settings["enable_printer_health_monitoring"]:

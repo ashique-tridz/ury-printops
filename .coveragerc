@@ -1,9 +1,9 @@
 [run]
-source = ury_printer
+source = ury_printops
 omit = 
     */tests/*
     */test_*.py
-    */ury_printer/ury_printer/doctype/*/test_*.py
+    */ury_printops/ury_printops/doctype/*/test_*.py
 
 [report]
 exclude_lines =

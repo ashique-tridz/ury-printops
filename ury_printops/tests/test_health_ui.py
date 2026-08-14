@@ -5,8 +5,8 @@ import uuid
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from ury_printer.api.health_ui import get_all_printer_health
-from ury_printer.services.redis_state import (
+from ury_printops.api.health_ui import get_all_printer_health
+from ury_printops.services.redis_state import (
     delete_health_state,
     save_health_state,
 )

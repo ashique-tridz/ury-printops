@@ -6,12 +6,12 @@ import frappe
 from frappe.model.virtual_doctype import validate_controller
 from frappe.tests.utils import FrappeTestCase
 
-from ury_printer.services.redis_state import (
+from ury_printops.services.redis_state import (
     delete_health_state,
     get_health_state,
     save_health_state,
 )
-from ury_printer.ury_printer.doctype.pos_printer_health.pos_printer_health import (
+from ury_printops.ury_printops.doctype.pos_printer_health.pos_printer_health import (
     POSPrinterHealth,
 )
 
@@ -101,7 +101,7 @@ class TestVirtualDocTypes(FrappeTestCase):
         self.assertTrue(any(row.name == self.health_name for row in rows))
 
     def test_pos_printer_health_get_stats(self) -> None:
-        from ury_printer.ury_printer.doctype.pos_printer_health.pos_printer_health import (
+        from ury_printops.ury_printops.doctype.pos_printer_health.pos_printer_health import (
             POSPrinterHealth,
         )
 

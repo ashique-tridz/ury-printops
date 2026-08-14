@@ -3,8 +3,8 @@ from __future__ import annotations
 import unittest
 from unittest.mock import Mock, patch
 
-import ury_printer.cups.client as client_module
-from ury_printer.cups.client import CUPSClient
+import ury_printops.cups.client as client_module
+from ury_printops.cups.client import CUPSClient
 
 
 class TestCUPSClientErrorPaths(unittest.TestCase):

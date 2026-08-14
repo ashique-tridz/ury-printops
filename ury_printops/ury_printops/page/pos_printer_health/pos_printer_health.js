@@ -26,7 +26,7 @@ class PrinterHealthDashboard {
 
 	refresh() {
 		frappe.call({
-			method: "ury_printer.api.health_ui.get_all_printer_health",
+			method: "ury_printops.api.health_ui.get_all_printer_health",
 			callback: (r) => {
 				this.render(r.message || []);
 			},

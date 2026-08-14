@@ -7,13 +7,13 @@ from unittest.mock import Mock, patch
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from ury_printer.services.redis_state import (
+from ury_printops.services.redis_state import (
     delete_health_state,
     get_health_history,
     get_health_meta,
     get_health_state,
 )
-from ury_printer.tasks.printer_health import (
+from ury_printops.tasks.printer_health import (
     LAST_HEALTH_CHECK_TIME,
     _build_health_state,
     _extract_host_from_device_uri,
@@ -46,9 +46,9 @@ class TestPrinterHealthTask(FrappeTestCase):
     def _clear_health_keys(self) -> None:
         cache = frappe.cache()
         for pattern in [
-            f"ury_printer:health:{self.printer_key}",
-            f"ury_printer:health_history:{self.printer_key}",
-            "ury_printer:health:meta",
+            f"ury_printops:health:{self.printer_key}",
+            f"ury_printops:health_history:{self.printer_key}",
+            "ury_printops:health:meta",
             LAST_HEALTH_CHECK_TIME,
         ]:
             try:
@@ -83,10 +83,10 @@ class TestPrinterHealthTask(FrappeTestCase):
                 }
             },
         }
-        return patch("ury_printer.tasks.printer_health.CUPSClient", mock_client_class)
+        return patch("ury_printops.tasks.printer_health.CUPSClient", mock_client_class)
 
-    @patch("ury_printer.tasks.printer_health.frappe.get_doc")
-    @patch("ury_printer.tasks.printer_health.publish_printer_health")
+    @patch("ury_printops.tasks.printer_health.frappe.get_doc")
+    @patch("ury_printops.tasks.printer_health.publish_printer_health")
     def test_check_printers_saves_state_and_history(
         self, mock_publish, mock_get_doc
     ) -> None:
@@ -111,8 +111,8 @@ class TestPrinterHealthTask(FrappeTestCase):
         self.assertEqual(args[0], self.printer_key)
         self.assertEqual(args[1]["status"], "online")
 
-    @patch("ury_printer.tasks.printer_health.frappe.get_doc")
-    @patch("ury_printer.tasks.printer_health.publish_printer_health")
+    @patch("ury_printops.tasks.printer_health.frappe.get_doc")
+    @patch("ury_printops.tasks.printer_health.publish_printer_health")
     def test_check_printers_offline_when_stopped(
         self, mock_publish, mock_get_doc
     ) -> None:
@@ -128,7 +128,7 @@ class TestPrinterHealthTask(FrappeTestCase):
         history = get_health_history(self.printer_key)
         self.assertEqual(history[0], "offline")
 
-    @patch("ury_printer.tasks.printer_health.frappe.get_doc")
+    @patch("ury_printops.tasks.printer_health.frappe.get_doc")
     def test_check_printers_disabled_returns_early(self, mock_get_doc) -> None:
         mock_get_doc.return_value = self._settings_doc(enabled=False, interval=1)
 
@@ -138,7 +138,7 @@ class TestPrinterHealthTask(FrappeTestCase):
         self.assertIsNone(get_health_state(self.printer_key))
         self.assertEqual(get_health_history(self.printer_key), [])
 
-    @patch("ury_printer.tasks.printer_health.frappe.get_doc")
+    @patch("ury_printops.tasks.printer_health.frappe.get_doc")
     def test_check_printers_respects_interval(self, mock_get_doc) -> None:
         mock_get_doc.return_value = self._settings_doc(enabled=True, interval=5)
         cache = frappe.cache()
@@ -150,7 +150,7 @@ class TestPrinterHealthTask(FrappeTestCase):
         # 2 minutes elapsed < 5 minute interval, so no printers should be polled.
         self.assertIsNone(get_health_state(self.printer_key))
 
-    @patch("ury_printer.tasks.printer_health.frappe.get_doc")
+    @patch("ury_printops.tasks.printer_health.frappe.get_doc")
     def test_check_printers_runs_after_interval(self, mock_get_doc) -> None:
         mock_get_doc.return_value = self._settings_doc(enabled=True, interval=5)
         cache = frappe.cache()
@@ -161,7 +161,7 @@ class TestPrinterHealthTask(FrappeTestCase):
 
         self.assertIsNotNone(get_health_state(self.printer_key))
 
-    @patch("ury_printer.tasks.printer_health.frappe.get_doc")
+    @patch("ury_printops.tasks.printer_health.frappe.get_doc")
     def test_check_printers_handles_cups_failure(self, mock_get_doc) -> None:
         mock_get_doc.return_value = self._settings_doc(enabled=True, interval=1)
         mock_client_class = Mock()
@@ -171,14 +171,14 @@ class TestPrinterHealthTask(FrappeTestCase):
             "error": {"type": "connection_failed", "message": "CUPS down"},
         }
 
-        with patch("ury_printer.tasks.printer_health.CUPSClient", mock_client_class):
+        with patch("ury_printops.tasks.printer_health.CUPSClient", mock_client_class):
             check_printers()
 
         self.assertIsNone(get_health_state(self.printer_key))
         meta = get_health_meta()
         self.assertIsNotNone(meta.get("last_run_at"))
 
-    @patch("ury_printer.tasks.printer_health.frappe.get_doc")
+    @patch("ury_printops.tasks.printer_health.frappe.get_doc")
     def test_check_printers_handles_unreachable_cups_exception(
         self, mock_get_doc
     ) -> None:
@@ -187,7 +187,7 @@ class TestPrinterHealthTask(FrappeTestCase):
         mock_instance = mock_client_class.return_value
         mock_instance.get_printers.side_effect = OSError("Connection refused")
 
-        with patch("ury_printer.tasks.printer_health.CUPSClient", mock_client_class):
+        with patch("ury_printops.tasks.printer_health.CUPSClient", mock_client_class):
             check_printers()
 
         self.assertIsNone(get_health_state(self.printer_key))
@@ -195,7 +195,7 @@ class TestPrinterHealthTask(FrappeTestCase):
         self.assertIsNotNone(meta.get("last_run_at"))
 
     @patch(
-        "ury_printer.tasks.printer_health.frappe.get_doc",
+        "ury_printops.tasks.printer_health.frappe.get_doc",
         side_effect=Exception("settings unavailable"),
     )
     def test_get_settings_defaults_on_failure(self, _mock_get_doc) -> None:
@@ -243,8 +243,8 @@ class TestPrinterHealthTask(FrappeTestCase):
         self.assertEqual(state["status"], "online")
         self.assertEqual(state["state_reasons"], ["none"])
 
-    @patch("ury_printer.tasks.printer_health.frappe.get_doc")
-    @patch("ury_printer.tasks.printer_health.save_health_state")
+    @patch("ury_printops.tasks.printer_health.frappe.get_doc")
+    @patch("ury_printops.tasks.printer_health.save_health_state")
     def test_check_printers_continues_on_printer_exception(
         self, mock_save, mock_get_doc
     ) -> None:
@@ -289,7 +289,7 @@ class TestPrinterHealthTask(FrappeTestCase):
         self.assertEqual(_health_from_success_rate(94.9), "Bad")
         self.assertEqual(_health_from_success_rate(0), "Bad")
 
-    @patch("ury_printer.tasks.printer_health.subprocess.run")
+    @patch("ury_printops.tasks.printer_health.subprocess.run")
     def test_run_ping_success(self, mock_run) -> None:
         mock_run.return_value = Mock(
             stdout="5 packets transmitted, 5 received, 0% packet loss",
@@ -303,7 +303,7 @@ class TestPrinterHealthTask(FrappeTestCase):
         args, _kwargs = mock_run.call_args
         self.assertEqual(args[0][:3], ["ping", "-c", "5"])
 
-    @patch("ury_printer.tasks.printer_health.subprocess.run")
+    @patch("ury_printops.tasks.printer_health.subprocess.run")
     def test_run_ping_failure(self, mock_run) -> None:
         mock_run.side_effect = OSError("ping not found")
         result = _run_ping("192.168.1.10")
@@ -313,7 +313,7 @@ class TestPrinterHealthTask(FrappeTestCase):
 
     def test_build_health_state_includes_ping_metrics(self) -> None:
         with patch(
-            "ury_printer.tasks.printer_health._run_ping",
+            "ury_printops.tasks.printer_health._run_ping",
             return_value={
                 "packet_loss": 0.0,
                 "success_rate": 100.0,

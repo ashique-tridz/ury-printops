@@ -29,6 +29,6 @@ def publish_printer_health(printer_key: str, health_state: dict[str, Any]) -> No
 		)
 	except Exception:
 		frappe.log_error(
-			title="URY Printer: failed to publish printer_health",
+			title="URY PrintOps: failed to publish printer_health",
 			message=f"printer_key={printer_key}",
 		)

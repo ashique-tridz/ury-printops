@@ -7,13 +7,13 @@ from unittest.mock import patch, MagicMock
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from ury_printer.api.health_ui import get_all_printer_health
-from ury_printer.services.redis_state import (
+from ury_printops.api.health_ui import get_all_printer_health
+from ury_printops.services.redis_state import (
     delete_health_state,
     get_all_health_states,
     save_health_state,
 )
-from ury_printer.tasks.printer_health import check_printers, LAST_HEALTH_CHECK_TIME
+from ury_printops.tasks.printer_health import check_printers, LAST_HEALTH_CHECK_TIME
 
 
 class TestMultiPrinterHealth(FrappeTestCase):
@@ -79,8 +79,8 @@ class TestMultiPrinterHealth(FrappeTestCase):
         self.assertEqual(p3["packet_loss"], 4.0)
         self.assertFalse(p3["accepting_jobs"])
 
-    @patch("ury_printer.tasks.printer_health._run_ping")
-    @patch("ury_printer.tasks.printer_health.CUPSClient")
+    @patch("ury_printops.tasks.printer_health._run_ping")
+    @patch("ury_printops.tasks.printer_health.CUPSClient")
     def test_check_printers_with_five_cups_printers(
         self, mock_cups_cls: MagicMock, mock_ping: MagicMock
     ) -> None:

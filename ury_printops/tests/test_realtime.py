@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from frappe.tests.utils import FrappeTestCase
 
-from ury_printer.services.realtime import (
+from ury_printops.services.realtime import (
 	EVENT_PRINTER_HEALTH,
 	publish_printer_health,
 )
@@ -22,7 +22,7 @@ class TestRealtimePublishing(FrappeTestCase):
 		self.run_id = uuid.uuid4().hex[:8]
 		self.printer_key = f"cups-test-{self.run_id}:631/printers/receipt-{self.run_id}"
 
-	@patch("ury_printer.services.realtime.frappe.publish_realtime")
+	@patch("ury_printops.services.realtime.frappe.publish_realtime")
 	def test_publish_printer_health(self, mock_publish) -> None:
 		health_state = {"status": "online", "checked_at": "2026-08-13T10:00:00"}
 
@@ -33,9 +33,9 @@ class TestRealtimePublishing(FrappeTestCase):
 			message={"printer_key": self.printer_key, "health": health_state},
 		)
 
-	@patch("ury_printer.services.realtime.frappe.log_error")
+	@patch("ury_printops.services.realtime.frappe.log_error")
 	@patch(
-		"ury_printer.services.realtime.frappe.publish_realtime",
+		"ury_printops.services.realtime.frappe.publish_realtime",
 		side_effect=RuntimeError("socketio unavailable"),
 	)
 	def test_publish_printer_health_failure_is_swallowed(
