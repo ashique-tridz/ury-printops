@@ -1,12 +1,12 @@
 # URY PrintOps
 
-A Frappe app that monitors POS printer health through CUPS and exposes the status to the URY ERPNext/POS front end in real time.
+A helper Frappe app for **URY POS** that monitors POS printer health through CUPS and exposes the status to the URY ERPNext/POS front end in real time.
 
 ## What it does
 
 - **Polls CUPS printers** over IPP and records their queue state (`idle`, `processing`, `stopped`).
 - **Pings the printer host** extracted from each CUPS `device-uri` to measure packet loss and success rate.
-- **Publishes realtime events** so the POS Printer Health dashboard updates instantly.
+- **Publishes realtime events** so the URY POS front end can refresh printer status instantly.
 - **Stores transient health snapshots** in Redis, surfaced as a **virtual DocType** (`POS Printer Health`) without touching MariaDB.
 - Lets operators configure check frequency, timeout, and history length from a single settings page (`POS Printer Settings`).
 
@@ -29,18 +29,17 @@ A Frappe app that monitors POS printer health through CUPS and exposes the statu
           │
           ▼
 ┌─────────────────────────────────────────────────────────────────────┐
-│  POS Printer Health dashboard / virtual DocType / API               │
+│  URY POS front end / virtual DocType / API                          │
 │  ury_printops.api.health_ui.get_all_printer_health()                │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-## DocTypes and Pages
+## DocTypes
 
 | Name                  | Type          | Purpose                                                        |
 |-----------------------|---------------|----------------------------------------------------------------|
 | POS Printer Settings  | Single        | Enable/disable monitoring, interval, timeout, history length.  |
 | POS Printer Health    | Virtual       | Live, Redis-backed view of every printer's latest health.      |
-| POS Printer Health Dashboard | Page   | Desk page that listens to realtime events and lists printers.  |
 
 ## Modules
 
@@ -48,7 +47,7 @@ A Frappe app that monitors POS printer health through CUPS and exposes the statu
 - `ury_printops.tasks.printer_health` — Scheduled task that polls printers and publishes health.
 - `ury_printops.services.redis_state` — Redis persistence for snapshots, history, and scheduler metadata.
 - `ury_printops.services.realtime` — Wrapper around `frappe.publish_realtime` for printer health events.
-- `ury_printops.api.health_ui` — Whitelisted API consumed by the dashboard.
+- `ury_printops.api.health_ui` — Whitelisted API consumed by the URY POS front end.
 
 ## Installation
 
@@ -81,7 +80,7 @@ The scheduler entry in `hooks.py` runs every minute, but the task respects the c
 
 ### `ury_printops.api.health_ui.get_all_printer_health`
 
-Whitelisted method that returns the latest health snapshot for each tracked printer. The dashboard calls this on load and refreshes automatically via realtime events.
+Whitelisted method that returns the latest health snapshot for each tracked printer. The URY POS front end calls this on load and refreshes automatically via realtime events.
 
 Example response item:
 
@@ -121,7 +120,7 @@ Pre-commit runs:
 bench --site <site-name> run-tests --app ury_printops
 ```
 
-Tests cover the CUPS client, scheduler logic, Redis state, realtime publishing, virtual DocType behaviour, and the dashboard API.
+Tests cover the CUPS client, scheduler logic, Redis state, realtime publishing, virtual DocType behaviour, and the health UI API.
 
 ## License
 
